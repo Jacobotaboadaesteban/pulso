@@ -10,9 +10,17 @@ A personal dashboard for planning the week, tracking workouts and managing expen
 
 ## Visual demo
 
-![Weekly goal example computed from four sample workouts across three dates](./docs/weekly-demo.svg)
+Capturas de la aplicación real ejecutada en local con datos ficticios. El perfil «Alex Demo» no contiene información personal.
 
-This visual is generated from sample records using the real `weeklyProgress` function. It illustrates the rule behind the interface. Reproduce it from the repository root with `node docs/render-demo.mjs` (Node 24).
+**Inicio · agenda y objetivos semanales**
+
+![Pantalla real de Inicio: agenda, calendario y objetivos semanales](./docs/screenshots/home.jpg)
+
+**Gimnasio · registro de entrenamientos y progreso**
+
+![Pantalla real de Gimnasio: estadísticas de sesiones y rutinas](./docs/screenshots/gym.jpg)
+
+Las capturas se pueden reproducir mediante el workflow [Capture product screenshots](https://github.com/Jacobotaboadaesteban/pulso/actions/workflows/screenshots.yml), que ejecuta la demo local y utiliza Playwright.
 
 ## Del entrenamiento al objetivo semanal
 
