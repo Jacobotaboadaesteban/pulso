@@ -10,7 +10,7 @@ A personal dashboard for planning the week, tracking workouts and managing expen
 
 ## Visual demo
 
-Capturas de la aplicación real ejecutada en local con datos ficticios. El perfil «Alex Demo» no contiene información personal.
+Capturas de la aplicación real ejecutada en local con datos ficticios. El perfil de demostración utiliza únicamente registros ficticios.
 
 **Inicio · agenda y objetivos semanales**
 
