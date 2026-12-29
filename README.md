@@ -1,14 +1,20 @@
+<img align="right" src="./public/favicon.svg" width="64" alt="" />
+
 # Pulso
 
-Dashboard personal para reunir agenda, finanzas, entrenamientos y tareas en una sola aplicación. El objetivo es reducir el esfuerzo de registrar el día a día y convertir esos registros en información útil para decidir qué hacer después.
+A personal dashboard for planning the week, tracking workouts and managing expenses. Built with React, TypeScript and Cloudflare D1. The local demo uses sample data and runs without external accounts.
 
-**Autor · Jacobo Taboada Esteban**
+**[Ejecutar la demo](#ejecutar-la-demo) · [Recorrido sugerido](#recorrido-sugerido) · [Arquitectura](#arquitectura)**
 
-**Estado · MVP funcional**
+## Del entrenamiento al objetivo semanal
 
-**Interfaz · Español, diseño adaptable a móvil y escritorio**
+Mi objetivo es ir al gimnasio cuatro **días** a la semana. Si entreno dos veces el martes, ¿cuánto he avanzado? Un día de cuatro. Esa pequeña distinción conecta varias partes de Pulso.
 
-Este repositorio contiene una edición de demostración con datos ficticios. La aplicación personal original se utiliza con acceso privado. La demo local permite explorar los flujos sin conectar cuentas externas.
+1. La [API de registros](./app/api/records/route.ts) valida y guarda las sesiones.
+2. La [lógica de objetivos](./lib/focus.ts) cuenta fechas distintas dentro de la semana de Madrid. Cada lunes empieza un nuevo recuento y se conserva el historial.
+3. El [panel semanal](./app/weekly-focus.tsx) muestra el progreso. Las [pruebas](./scripts/check-focus.mjs) permiten comprobar la regla con `node scripts/check-focus.mjs`.
+
+La versión personal es privada. Esta demo local incluye datos ficticios y una interfaz en español para móvil y escritorio.
 
 ## Qué puedes hacer
 
