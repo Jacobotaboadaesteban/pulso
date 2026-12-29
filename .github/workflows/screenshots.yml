@@ -1,0 +1,77 @@
+name: Capture product screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/screenshots.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install project and browser
+        run: |
+          npm ci
+          npm install --prefix "$RUNNER_TEMP/pulso-browser" --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/pulso-browser/node_modules/.bin/playwright" install chromium --with-deps
+      - name: Start local sample instance
+        run: |
+          npm run db:migrate
+          npm run db:seed
+          npm run dev > "$RUNNER_TEMP/pulso.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sS -o /dev/null http://127.0.0.1:5173/; then exit 0; fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/pulso.log"
+          exit 1
+      - name: Capture actual screens
+        run: |
+          cd "$RUNNER_TEMP/pulso-browser"
+          mkdir -p "$RUNNER_TEMP/pulso-screens"
+          cat > capture.mjs <<'EOF'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          import { join } from 'node:path';
+          const browser = await chromium.launch({headless:true});
+          const page = await browser.newPage({viewport:{width:1440,height:1040},deviceScaleFactor:1,locale:'es-ES',timezoneId:'Europe/Madrid',colorScheme:'dark'});
+          const base = 'http://127.0.0.1:5173';
+          const dest = join(process.env.RUNNER_TEMP,'pulso-screens');
+          try {
+            await page.goto(base+'/signin-with-chatgpt?return_to=/',{waitUntil:'domcontentloaded',timeout:90000});
+            await page.getByText('Cargando tu espacio…',{exact:true}).waitFor({state:'hidden',timeout:90000});
+            await page.getByRole('region',{name:'Foco de la semana'}).waitFor({state:'visible',timeout:90000});
+            const res = await page.request.get(base+'/api/records');
+            assert.equal(res.status(),200);
+            const records=await res.json();
+            assert.ok(records.some(r=>r.kind==='workout'&&r.data.name==='Torso · ejemplo'));
+            assert.ok(records.some(r=>r.kind==='task'&&r.data.title==='Revisar bibliografía del TFG'));
+            await page.getByText('Cargando tus objetivos…',{exact:true}).waitFor({state:'hidden',timeout:90000});
+            await page.evaluate(()=>document.fonts.ready);
+            await page.screenshot({path:join(dest,'home.jpg'),type:'jpeg',quality:91,animations:'disabled'});
+            await page.goto(base+'/#gym',{waitUntil:'domcontentloaded'});
+            await page.getByRole('heading',{name:'Hoy también cuenta.'}).waitFor({state:'visible',timeout:90000});
+            await page.evaluate(()=>document.fonts.ready);
+            await page.screenshot({path:join(dest,'gym.jpg'),type:'jpeg',quality:91,animations:'disabled'});
+            console.log('Captured real Pulso interface with seeded demonstration records only.');
+          } finally {
+            await browser.close();
+          }
+          EOF
+          node capture.mjs
+      - name: Show local server diagnostics on failure
+        if: failure()
+        run: cat "$RUNNER_TEMP/pulso.log" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pulso-screenshots
+          path: ${{ runner.temp }}/pulso-screens/*.jpg
+          if-no-files-found: error
+          retention-days: 7
