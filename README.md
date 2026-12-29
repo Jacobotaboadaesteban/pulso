@@ -6,6 +6,14 @@ A personal dashboard for planning the week, tracking workouts and managing expen
 
 **[Ejecutar la demo](#ejecutar-la-demo) · [Recorrido sugerido](#recorrido-sugerido) · [Arquitectura](#arquitectura)**
 
+[![CI](https://github.com/Jacobotaboadaesteban/pulso/actions/workflows/ci.yml/badge.svg)](https://github.com/Jacobotaboadaesteban/pulso/actions/workflows/ci.yml)
+
+## Visual demo
+
+![Weekly goal example computed from four sample workouts across three dates](./docs/weekly-demo.svg)
+
+This visual is generated from sample records using the real `weeklyProgress` function. It illustrates the rule behind the interface. Reproduce it from the repository root with `node docs/render-demo.mjs` (Node 24).
+
 ## Del entrenamiento al objetivo semanal
 
 Mi objetivo es ir al gimnasio cuatro **días** a la semana. Si entreno dos veces el martes, ¿cuánto he avanzado? Un día de cuatro. Esa pequeña distinción conecta varias partes de Pulso.
