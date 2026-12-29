@@ -56,6 +56,7 @@ jobs:
             assert.ok(records.some(r=>r.kind==='workout'&&r.data.name==='Torso · ejemplo'));
             assert.ok(records.some(r=>r.kind==='task'&&r.data.title==='Revisar bibliografía del TFG'));
             await page.getByText('Cargando tus objetivos…',{exact:true}).waitFor({state:'hidden',timeout:90000});
+            await page.getByText('Jacobo',{exact:true}).waitFor({state:'visible',timeout:90000});
             await page.evaluate(()=>document.fonts.ready);
             await page.screenshot({path:join(dest,'home.jpg'),type:'jpeg',quality:91,animations:'disabled'});
             await page.goto(base+'/#gym',{waitUntil:'domcontentloaded'});

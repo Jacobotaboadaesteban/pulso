@@ -410,7 +410,7 @@ export default function Life({
           </span>
         </div>
         <h1>
-          {greeting}, <em>Alex.</em>
+          {greeting}, <em>Jacobo.</em>
         </h1>
         <div className="hero-brief">
           <p>

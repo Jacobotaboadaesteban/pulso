@@ -497,9 +497,9 @@ export default function Dashboard() {
             <span className="amber-dot" />
           </button>
           <div className="profile">
-            <span>AD</span>
+            <span>JT</span>
             <div>
-              <b>Alex Demo</b>
+              <b>Jacobo</b>
               <small>Tu panel personal</small>
             </div>
             <a
@@ -523,7 +523,7 @@ export default function Dashboard() {
               <ShieldCheck size={14} />
               Espacio personal
             </span>
-            <span className="avatar">AD</span>
+            <span className="avatar">JT</span>
           </div>
         </header>
         <main className={page === "home" ? "dashboard-home" : ""}>
@@ -538,7 +538,7 @@ export default function Dashboard() {
                   : "TU ESPACIO PERSONAL"}
               </p>
               <h1>
-                {page === "home" ? "Todo en su sitio, Alex." : titles[page]}
+                {page === "home" ? "Todo en su sitio, Jacobo." : titles[page]}
               </h1>
               <p>
                 {page === "home"
